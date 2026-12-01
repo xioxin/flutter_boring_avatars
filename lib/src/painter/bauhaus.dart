@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 
@@ -49,26 +50,44 @@ class BoringAvatarBauhausData extends BoringAvatarData {
 
     i = 1;
     element1Color = palette.getColor(numFromName + i);
-    element1TranslateX =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 1);
-    element1TranslateY =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 2);
+    element1TranslateX = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      1,
+    );
+    element1TranslateY = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      2,
+    );
     element1Rotate = getUnit(numFromName * (i + 1), 360);
     element1Height = isSquare ? boxSize : boxSize / 8;
 
     i = 2;
     element2Color = palette.getColor(numFromName + i);
-    element2TranslateX =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 1);
-    element2TranslateY =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 2);
+    element2TranslateX = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      1,
+    );
+    element2TranslateY = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      2,
+    );
 
     i = 3;
     element3Color = palette.getColor(numFromName + i);
-    element3TranslateX =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 1);
-    element3TranslateY =
-        getUnit(numFromName * (i + 1), boxSize ~/ 2 - (i + 17), 2);
+    element3TranslateX = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      1,
+    );
+    element3TranslateY = getUnit(
+      numFromName * (i + 1),
+      boxSize ~/ 2 - (i + 17),
+      2,
+    );
     element3Rotate = getUnit(numFromName * (i + 1), 360);
   }
 
@@ -79,22 +98,40 @@ class BoringAvatarBauhausData extends BoringAvatarData {
     final b = end as BoringAvatarBauhausData;
     return BoringAvatarBauhausData(
       bgColor: Color.lerp(a.bgColor, b.bgColor, t)!,
-      element1TranslateX:
-          lerpDouble(a.element1TranslateX, b.element1TranslateX, t),
-      element1TranslateY:
-          lerpDouble(a.element1TranslateY, b.element1TranslateY, t),
+      element1TranslateX: lerpDouble(
+        a.element1TranslateX,
+        b.element1TranslateX,
+        t,
+      ),
+      element1TranslateY: lerpDouble(
+        a.element1TranslateY,
+        b.element1TranslateY,
+        t,
+      ),
       element1Color: Color.lerp(a.element1Color, b.element1Color, t)!,
       element1Rotate: lerpRotate(a.element1Rotate, b.element1Rotate, t),
       element1Height: lerpDouble(a.element1Height, b.element1Height, t),
-      element2TranslateX:
-          lerpDouble(a.element2TranslateX, b.element2TranslateX, t),
-      element2TranslateY:
-          lerpDouble(a.element2TranslateY, b.element2TranslateY, t),
+      element2TranslateX: lerpDouble(
+        a.element2TranslateX,
+        b.element2TranslateX,
+        t,
+      ),
+      element2TranslateY: lerpDouble(
+        a.element2TranslateY,
+        b.element2TranslateY,
+        t,
+      ),
       element2Color: Color.lerp(a.element2Color, b.element2Color, t)!,
-      element3TranslateX:
-          lerpDouble(a.element3TranslateX, b.element3TranslateX, t),
-      element3TranslateY:
-          lerpDouble(a.element3TranslateY, b.element3TranslateY, t),
+      element3TranslateX: lerpDouble(
+        a.element3TranslateX,
+        b.element3TranslateX,
+        t,
+      ),
+      element3TranslateY: lerpDouble(
+        a.element3TranslateY,
+        b.element3TranslateY,
+        t,
+      ),
       element3Color: Color.lerp(a.element3Color, b.element3Color, t)!,
       element3Rotate: lerpRotate180(a.element3Rotate, b.element3Rotate, t),
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
@@ -102,7 +139,7 @@ class BoringAvatarBauhausData extends BoringAvatarData {
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarBauhausData) {
@@ -126,21 +163,21 @@ class BoringAvatarBauhausData extends BoringAvatarData {
 
   @override
   int get hashCode => Object.hashAll([
-        bgColor,
-        element1TranslateX,
-        element1TranslateY,
-        element1Color,
-        element1Rotate,
-        element1Height,
-        element2TranslateX,
-        element2TranslateY,
-        element2Color,
-        element3TranslateX,
-        element3TranslateY,
-        element3Color,
-        element3Rotate,
-        shape,
-      ]);
+    bgColor,
+    element1TranslateX,
+    element1TranslateY,
+    element1Color,
+    element1Rotate,
+    element1Height,
+    element2TranslateX,
+    element2TranslateY,
+    element2Color,
+    element3TranslateX,
+    element3TranslateY,
+    element3Color,
+    element3Rotate,
+    shape,
+  ]);
 
   @override
   void paint(Canvas canvas, Rect rect) {
@@ -154,7 +191,7 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
   final BoringAvatarBauhausData properties;
 
   AvatarBauhausPainter(this.properties, Rect rect)
-      : super(boxSize: 80, rect: rect);
+    : super(boxSize: 80, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
@@ -162,25 +199,38 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
     final p = properties;
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
     canvas.drawRect(
-        Rect.fromLTRB(0, 0, size.width, size.height), fillPaint(p.bgColor));
+      Rect.fromLTRB(0, 0, size.width, size.height),
+      fillPaint(p.bgColor),
+    );
 
     final t1 = getTransform(
-        translateX: p.element1TranslateX,
-        translateY: p.element1TranslateY,
-        rotate: p.element1Rotate);
+      translateX: p.element1TranslateX,
+      translateY: p.element1TranslateY,
+      rotate: p.element1Rotate,
+    );
     canvas.transform(t1.storage);
     canvas.drawRect(
-        getRectFromLTWH(
-            (boxSize - 60) / 2, (boxSize - 20) / 2, boxSize, p.element1Height),
-        fillPaint(p.element1Color));
+      getRectFromLTWH(
+        (boxSize - 60) / 2,
+        (boxSize - 20) / 2,
+        boxSize,
+        p.element1Height,
+      ),
+      fillPaint(p.element1Color),
+    );
     t1.invert();
     canvas.transform(t1.storage);
 
     final t2 = getTransform(
-        translateX: p.element2TranslateX, translateY: p.element2TranslateY);
+      translateX: p.element2TranslateX,
+      translateY: p.element2TranslateY,
+    );
     canvas.transform(t2.storage);
-    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 5,
-        fillPaint(p.element2Color));
+    canvas.drawCircle(
+      Offset(size.width / 2, size.height / 2),
+      size.width / 5,
+      fillPaint(p.element2Color),
+    );
     t2.invert();
     canvas.transform(t2.storage);
 
@@ -190,8 +240,11 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
       rotate: p.element3Rotate,
     );
     canvas.transform(t3.storage);
-    canvas.drawLine(Offset(0, size.width / 2),
-        Offset(size.height, size.height / 2), strokePaint(p.element3Color, 2));
+    canvas.drawLine(
+      Offset(0, size.width / 2),
+      Offset(size.height, size.height / 2),
+      strokePaint(p.element3Color, 2),
+    );
     canvas.restore();
   }
 }

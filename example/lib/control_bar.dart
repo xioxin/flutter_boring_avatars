@@ -1,6 +1,6 @@
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_boring_avatars/flutter_boring_avatars.dart';
 import 'package:flutter_boring_avatars_example/multiple_color_picker.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -28,32 +28,27 @@ class ControlBarWidget extends StatelessWidget {
     this.onShapeChanged,
   });
 
-  colorButton(BuildContext context, int index) {
+  Widget colorButton(BuildContext context, int index) {
     return FilledButton(
       onPressed: () {
         selectColor(context, index);
       },
-      child: const SizedBox(
-        width: 32,
-        height: 32,
-      ),
       style: FilledButton.styleFrom(
         backgroundColor: palette.getColor(index),
         padding: const EdgeInsets.all(0),
         minimumSize: Size.zero,
       ),
+      child: const SizedBox(width: 32, height: 32),
     );
   }
 
-  selectColor(BuildContext context, int index) {
+  void selectColor(BuildContext context, int index) {
     showDialog(
       builder: (context) {
         return AlertDialog(
           content: SingleChildScrollView(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: 400,
-              ),
+              constraints: const BoxConstraints(maxWidth: 400),
               child: ColorPicker(
                 color: palette.getColor(index),
                 colorCodeHasColor: true,
@@ -69,7 +64,8 @@ class ControlBarWidget extends StatelessWidget {
                   ColorPickerType.primary: false,
                   ColorPickerType.accent: false,
                   ColorPickerType.bw: false,
-                  // ColorPickerType.custom: true,
+                  ColorPickerType.custom: false,
+                  ColorPickerType.customSecondary: false,
                 },
                 opacityTrackWidth: 200,
                 opacityTrackHeight: 24,
@@ -97,27 +93,26 @@ class ControlBarWidget extends StatelessWidget {
     );
   }
 
-  selectMultipleColors(BuildContext context) {
+  void selectMultipleColors(BuildContext context) {
     showDialog(
       builder: (context) {
         return MultipleColorPicker(
-            colors: palette.colors,
-            onColorsChanged: (colors) {
-              onPaletteChanged?.call(BoringAvatarPalette(colors));
-            });
+          colors: palette.colors,
+          onColorsChanged: (colors) {
+            onPaletteChanged?.call(BoringAvatarPalette(colors));
+          },
+        );
       },
       context: context,
     );
   }
 
-  Widget cardBox({required Widget child, isMini = false}) {
+  Widget cardBox({required Widget child, bool isMini = false}) {
     return SizedBox(
       height: 32 + (isMini ? 8 : 16),
       child: Card(
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         child: Padding(padding: EdgeInsets.all(isMini ? 4 : 8), child: child),
       ),
     );
@@ -127,12 +122,10 @@ class ControlBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final Map<ShapeBorder, Widget> shapes = {
       const OvalBorder(): const Icon(TablerIcons.circle),
-      RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ): const Icon(TablerIcons.square_rounded),
-      RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(0),
-      ): const Icon(TablerIcons.square),
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)):
+          const Icon(TablerIcons.square_rounded),
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)):
+          const Icon(TablerIcons.square),
       // BeveledRectangleBorder(
       //   borderRadius: BorderRadius.circular(24),
       // ): const Icon(TablerIcons.octagon),
@@ -146,21 +139,17 @@ class ControlBarWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Theme.of(context).colorScheme.surface,
-              Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
-              Theme.of(context).colorScheme.surface.withValues(alpha: 0),
-            ]),
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Theme.of(context).colorScheme.surface,
+            Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
+            Theme.of(context).colorScheme.surface.withValues(alpha: 0),
+          ],
+        ),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(
-          top: 8,
-          bottom: 16,
-          left: 8,
-          right: 8,
-        ),
+        padding: const EdgeInsets.only(top: 8, bottom: 16, left: 8, right: 8),
         child: Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -200,7 +189,7 @@ class ControlBarWidget extends StatelessWidget {
                         ),
                       );
                     }).toList(),
-                  )
+                  ),
                 ],
               ),
             if (!isMini)
@@ -266,9 +255,7 @@ class ControlBarWidget extends StatelessWidget {
                           for (var i = 0; i < 5; i++)
                             Flexible(
                               flex: 1,
-                              child: Container(
-                                color: palette.getColor(i),
-                              ),
+                              child: Container(color: palette.getColor(i)),
                             ),
                         ],
                       ),
@@ -278,34 +265,31 @@ class ControlBarWidget extends StatelessWidget {
                   width: isMini ? 32 : null,
                   height: 32,
                   child: FilledButton.tonal(
-                    child: const Icon(TablerIcons.arrows_shuffle),
+                    onPressed: () {
+                      onPaletteChanged?.call(
+                        BoringAvatarPalette(getRandomColors()),
+                      );
+                    },
                     style: isMini
                         ? FilledButton.styleFrom(
                             padding: EdgeInsets.zero,
                             minimumSize: const Size.square(40),
                           )
                         : null,
-                    onPressed: () {
-                      onPaletteChanged
-                          ?.call(BoringAvatarPalette(getRandomColors()));
-                    },
+                    child: const Icon(TablerIcons.arrows_shuffle),
                   ),
                 ),
                 SizedBox(
                   width: isMini ? 32 : null,
                   height: 32,
                   child: FilledButton.tonal(
-                    child: const Icon(TablerIcons.copy),
-                    style: isMini
-                        ? FilledButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                            minimumSize: const Size.square(40),
-                          )
-                        : null,
                     onPressed: () {
-                      Clipboard.setData(ClipboardData(
+                      Clipboard.setData(
+                        ClipboardData(
                           text:
-                              "const BoringAvatarPalette([${palette.colors.map((e) => "Color(0x${e.toARGB32().toRadixString(16)})").join(", ")}])"));
+                              "const BoringAvatarPalette([${palette.colors.map((e) => "Color(0x${e.toARGB32().toRadixString(16)})").join(", ")}])",
+                        ),
+                      );
                       ScaffoldMessenger.of(context).clearSnackBars();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -313,8 +297,15 @@ class ControlBarWidget extends StatelessWidget {
                         ),
                       );
                     },
+                    style: isMini
+                        ? FilledButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size.square(40),
+                          )
+                        : null,
+                    child: const Icon(TablerIcons.copy),
                   ),
-                )
+                ),
               ],
             ),
             CardWrap(
@@ -334,17 +325,18 @@ class ControlBarWidget extends StatelessWidget {
                   height: 32,
                   width: 32,
                   child: IconButton(
-                      onPressed: () {
-                        onShapeChanged?.call(value);
-                      },
-                      icon: icon,
-                      style: IconButton.styleFrom(
-                        iconSize: 20,
-                        padding: const EdgeInsets.all(6),
-                        minimumSize: Size.zero,
-                        backgroundColor: backgroundColor,
-                        foregroundColor: foregroundColor,
-                      )),
+                    onPressed: () {
+                      onShapeChanged?.call(value);
+                    },
+                    icon: icon,
+                    style: IconButton.styleFrom(
+                      iconSize: 20,
+                      padding: const EdgeInsets.all(6),
+                      minimumSize: Size.zero,
+                      backgroundColor: backgroundColor,
+                      foregroundColor: foregroundColor,
+                    ),
+                  ),
                 );
               }).toList(),
             ),
@@ -359,7 +351,7 @@ class ControlBarWidget extends StatelessWidget {
                       onRandomizeNames?.call();
                     },
                   ),
-                )
+                ),
               ],
             ),
           ],
@@ -379,9 +371,7 @@ class CardWrap extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = 32 + spacing * 2;
     return ConstrainedBox(
-      constraints: BoxConstraints(
-        minHeight: height,
-      ),
+      constraints: BoxConstraints(minHeight: height),
       child: Card(
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
@@ -393,8 +383,8 @@ class CardWrap extends StatelessWidget {
             child: Wrap(
               spacing: spacing,
               runSpacing: spacing,
-              children: children,
               alignment: WrapAlignment.center,
+              children: children,
             ),
           ),
         ),

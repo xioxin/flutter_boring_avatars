@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_boring_avatars/src/painter/cross.dart';
-import 'package:flutter_boring_avatars/src/palette.dart';
-import 'painter.dart';
+import 'package:flutter/widgets.dart';
+
 import 'inherited.dart';
+import 'painter.dart';
+import 'painter/cross.dart';
+import 'palette.dart';
 
 class BoringAvatarCanvas extends StatelessWidget {
   final BoringAvatarData avatarData;
@@ -24,8 +25,9 @@ class BoringAvatarCanvas extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties
-        .add(DiagnosticsProperty<BoringAvatarData?>('avatarData', avatarData));
+    properties.add(
+      DiagnosticsProperty<BoringAvatarData>('avatarData', avatarData),
+    );
   }
 }
 
@@ -53,8 +55,9 @@ class BoringAvatar extends StatefulWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<String>('name', name));
-    properties
-        .add(DiagnosticsProperty<BoringAvatarPalette?>('palette', palette));
+    properties.add(
+      DiagnosticsProperty<BoringAvatarPalette?>('palette', palette),
+    );
     properties.add(DiagnosticsProperty<BoringAvatarType?>('type', type));
     properties.add(DiagnosticsProperty<ShapeBorder>('shape', shape));
   }
@@ -69,12 +72,14 @@ class _BoringAvatarState extends State<BoringAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = widget.palette ??
+    final BoringAvatarPalette palette =
+        widget.palette ??
         DefaultBoringAvatarPalette.maybeOf(context)?.palette ??
         BoringAvatarPalette.defaultPalette;
-    final type = widget.type ??
+    final BoringAvatarType type =
+        widget.type ??
         DefaultBoringAvatarType.maybeOf(context)?.type ??
-        BoringAvatarType.marble;
+        .marble;
 
     if (_data == null ||
         widget.name != _name ||
@@ -120,8 +125,9 @@ class AnimatedBoringCanvas extends ImplicitlyAnimatedWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties
-        .add(DiagnosticsProperty<BoringAvatarData>('avatarData', avatarData));
+    properties.add(
+      DiagnosticsProperty<BoringAvatarData>('avatarData', avatarData),
+    );
     properties.add(DiagnosticsProperty<Curve>('curve', curve));
     properties.add(DiagnosticsProperty<Duration>('duration', duration));
     properties.add(DiagnosticsProperty<VoidCallback?>('onEnd', onEnd));
@@ -134,9 +140,12 @@ class _AnimatedBoringCanvasState
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
-    _avatarData = visitor(_avatarData, widget.avatarData,
-            (dynamic value) => BoringAvatarDataTween(begin: value))
-        as BoringAvatarDataTween?;
+    _avatarData = visitor(
+      _avatarData,
+      widget.avatarData,
+      (dynamic value) =>
+          BoringAvatarDataTween(begin: value as BoringAvatarData?),
+    ) as BoringAvatarDataTween?;
   }
 
   @override
@@ -158,7 +167,8 @@ class _AnimatedBoringCanvasState
   void debugFillProperties(DiagnosticPropertiesBuilder description) {
     super.debugFillProperties(description);
     description.add(
-        DiagnosticsProperty<BoringAvatarDataTween>('avatarData', _avatarData));
+      DiagnosticsProperty<BoringAvatarDataTween>('avatarData', _avatarData),
+    );
   }
 }
 
@@ -175,15 +185,12 @@ class BoringAvatarCustomPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    if (oldDelegate is BoringAvatarCustomPainter) {
-      return avatarData != oldDelegate.avatarData;
-    }
-    return false;
-  }
+  bool shouldRepaint(covariant CustomPainter oldDelegate) =>
+      oldDelegate is BoringAvatarCustomPainter &&
+      avatarData != oldDelegate.avatarData;
 
   @override
-  hitTest(Offset position) {
+  bool? hitTest(Offset position) {
     if (avatarData.shape == null) return true;
     final hit = avatarData.shape!
         .getOuterPath(Offset.zero & lastSize)
@@ -228,8 +235,9 @@ class AnimatedBoringAvatar extends StatefulWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<String>('name', name));
-    properties
-        .add(DiagnosticsProperty<BoringAvatarPalette?>('palette', palette));
+    properties.add(
+      DiagnosticsProperty<BoringAvatarPalette?>('palette', palette),
+    );
     properties.add(DiagnosticsProperty<BoringAvatarType?>('type', type));
     properties.add(DiagnosticsProperty<Curve>('curve', curve));
     properties.add(DiagnosticsProperty<Duration>('duration', duration));
@@ -247,12 +255,14 @@ class _AnimatedBoringAvatarState extends State<AnimatedBoringAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = widget.palette ??
+    final BoringAvatarPalette palette =
+        widget.palette ??
         DefaultBoringAvatarPalette.maybeOf(context)?.palette ??
         BoringAvatarPalette.defaultPalette;
-    final type = widget.type ??
+    final BoringAvatarType type =
+        widget.type ??
         DefaultBoringAvatarType.maybeOf(context)?.type ??
-        BoringAvatarType.marble;
+        .marble;
 
     if (_data == null ||
         widget.name != _name ||
@@ -287,9 +297,7 @@ class _AnimatedBoringAvatarState extends State<AnimatedBoringAvatar> {
 class BoringAvatarDecoration extends Decoration {
   final BoringAvatarData avatarData;
 
-  const BoringAvatarDecoration({
-    required this.avatarData,
-  });
+  const BoringAvatarDecoration({required this.avatarData});
 
   @override
   bool get isComplex => true;
@@ -301,7 +309,10 @@ class BoringAvatarDecoration extends Decoration {
       if (avatarData.runtimeType != a.avatarData.runtimeType) {
         return BoringAvatarDecoration(
           avatarData: BoringAvatarCrossData.mixed(
-              begin: a.avatarData, end: avatarData, t: t),
+            begin: a.avatarData,
+            end: avatarData,
+            t: t,
+          ),
         );
       }
       return BoringAvatarDecoration(
@@ -318,7 +329,10 @@ class BoringAvatarDecoration extends Decoration {
       if (avatarData.runtimeType != b.avatarData.runtimeType) {
         return BoringAvatarDecoration(
           avatarData: BoringAvatarCrossData.mixed(
-              begin: avatarData, end: b.avatarData, t: t),
+            begin: avatarData,
+            end: b.avatarData,
+            t: t,
+          ),
         );
       }
       return BoringAvatarDecoration(
@@ -342,14 +356,15 @@ class BoringAvatarDecoration extends Decoration {
   }
 
   @override
-  getClipPath(Rect rect, TextDirection textDirection) {
-    if (avatarData.shape == null) return Path()..addRect(rect);
-    return avatarData.shape!.getInnerPath(rect, textDirection: textDirection);
+  Path getClipPath(Rect rect, TextDirection textDirection) {
+    final shape = avatarData.shape;
+    if (shape == null) return Path()..addRect(rect);
+    return shape.getInnerPath(rect, textDirection: textDirection);
   }
 }
 
 class _BoringAvatarDecorationPainter extends BoxPainter {
-  BoringAvatarData data;
+  final BoringAvatarData data;
 
   _BoringAvatarDecorationPainter(this.data, [super.onChanged]);
 

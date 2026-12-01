@@ -1,14 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
 import '../painter.dart';
 
-class BoringAvatarCrossData extends BoringAvatarData {
-  late BoringAvatarData begin;
-  BoringAvatarData end;
-  double t;
-
-  BoringAvatarCrossData(
-      {required this.begin, required this.end, required this.t, super.shape});
-
+class BoringAvatarCrossData({
+  required final BoringAvatarData begin,
+  required final BoringAvatarData end,
+  required final double t,
+  super.shape,
+}) extends BoringAvatarData {
   static BoringAvatarData mixed({
     required BoringAvatarData begin,
     required BoringAvatarData end,
@@ -39,11 +38,7 @@ class BoringAvatarCrossData extends BoringAvatarData {
       begin: begin ?? this.begin,
       end: end ?? this.end,
       t: t ?? this.t,
-      shape: ShapeBorder.lerp(
-        begin?.shape,
-        end?.shape,
-        t ?? this.t,
-      ),
+      shape: ShapeBorder.lerp(begin?.shape, end?.shape, t ?? this.t),
     );
   }
 
@@ -60,7 +55,7 @@ class BoringAvatarCrossData extends BoringAvatarData {
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (other is BoringAvatarCrossData) {
       return other.begin == begin &&
           other.end == end &&
@@ -79,7 +74,7 @@ class BoringAvatarCrossPainter extends BoringAvatarPainter {
   final BoringAvatarCrossData properties;
 
   BoringAvatarCrossPainter(this.properties, Rect rect)
-      : super(boxSize: 64, rect: rect);
+    : super(boxSize: 64, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
@@ -87,8 +82,10 @@ class BoringAvatarCrossPainter extends BoringAvatarPainter {
     canvas.save();
     p.begin.paint(canvas, Offset.zero & rect.size);
     canvas.restore();
-    canvas.saveLayer(Offset.zero & rect.size,
-        Paint()..color = Colors.white.withValues(alpha: p.t));
+    canvas.saveLayer(
+      Offset.zero & rect.size,
+      Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: p.t),
+    );
     p.end.paint(canvas, Offset.zero & rect.size);
     canvas.restore();
   }

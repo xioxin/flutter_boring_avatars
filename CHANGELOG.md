@@ -1,3 +1,19 @@
+## 2.2.0
+
+### Breaking toolchain changes
+
+- Requires Dart 3.14 and Flutter 3.50 or newer.
+- `package:flutter/material.dart` and `package:flutter/cupertino.dart` are deprecated in favor of the standalone `material_ui` and `cupertino_ui` packages. The library no longer imports either shim.
+
+### Changed
+
+- **The package is now design-system agnostic.** `lib/` only depends on `flutter/widgets`, `flutter/painting`, `flutter/foundation`, and `dart:ui`. The two `Colors` usages were replaced with `Color` constants, so the package no longer pulls in Material or Cupertino. It works in `material_ui`, `cupertino_ui`, or custom widget trees.
+- Modernized the library with Dart 3.14 syntax: primary constructors for the immutable data classes (`BoringAvatarPalette`, `BoringAvatarData`, `BoringAvatarPainter`, `BoringAvatarCrossData`), a switch expression with dot shorthands for `BoringAvatarType`, `Size` division, and explicit return types.
+- Enabled strict analyzer modes (`strict-casts`, `strict-inference`, `strict-raw-types`) and the new 3.13/3.14 lints; formatted with the Dart 3.14 formatter.
+- Removed the unused type parameter from `BoringAvatarPalette.getColor`; existing calls are unaffected.
+- The example app now uses `material_ui` and `flex_color_picker` 4.0.0, which is the SDK-decoupled release supporting `material_ui`.
+- Fixed the example widget test and the palette examples in both READMEs.
+
 ## 2.1.0
 
 *Special thanks to [blopker](https://github.com/blopker) for the performance improvements in this release!*

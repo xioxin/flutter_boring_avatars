@@ -17,17 +17,42 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v1
+      - uses: subosito/flutter-action@v2
         with:
-          channel: 'beta'
+          channel: 'stable'
+          flutter-version: '3.50.1'
 
-      - name: Enable Flutter Web
-        run: flutter config --enable-web
-
-      - name: Download Dependencies
+      - name: Download package dependencies
         run: flutter pub get
+
+      - name: Download example dependencies
+        run: flutter pub get
+        working-directory: ./example
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+
+      - name: Verify package has no deprecated Material/Cupertino imports
+        run: |
+          if grep -rnE "package:flutter/(material|cupertino)\.dart" lib test example/lib example/test; then
+            echo "Deprecated Material/Cupertino imports found"
+            exit 1
+          fi
+
+      - name: Analyze package
+        run: flutter analyze --fatal-infos
+
+      - name: Test package
+        run: flutter test
+
+      - name: Analyze example
+        run: flutter analyze --fatal-infos
+        working-directory: ./example
+
+      - name: Test example
+        run: flutter test
         working-directory: ./example
 
       - name: Build
@@ -35,7 +60,7 @@ jobs:
         working-directory: ./example
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./example/build/web

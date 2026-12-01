@@ -17,12 +17,16 @@ It differs from the original project in its implementation, using Canvas for ren
 
 Check out the [Web Demo](https://xioxin.github.io/flutter_boring_avatars/) to experience the effect.
 
+The package only depends on Flutter's widgets and painting layers. It does not depend on Material or Cupertino, so it works in apps using `material_ui`, `cupertino_ui`, or a custom design system. Theming is provided by `DefaultBoringAvatarStyle` and `BoringAvatarPalette`.
+
 ## Screenshots
 
 ![preview1.png](https://raw.githubusercontent.com/xioxin/flutter_boring_avatars/main/screenshots/preview1.png)
 
 
 ## Installation
+Requires Dart 3.14+ and Flutter 3.50+.
+
 Add the dependency in your `pubspec.yaml` file:
 
 ```yaml
@@ -48,7 +52,13 @@ AnimatedBoringAvatar(
 
 Get an avatar with a custom color palette
 ```Dart
-final colorPalette = BoringAvatarPalette(Color(0xffA3A948), Color(0xffEDB92E), Color(0xffF85931), Color(0xffCE1836), Color(0xff009989));
+final colorPalette = BoringAvatarPalette([
+  Color(0xffA3A948),
+  Color(0xffEDB92E),
+  Color(0xffF85931),
+  Color(0xffCE1836),
+  Color(0xff009989),
+]);
 
 BoringAvatar(name: "Maria Mitchell", palette: colorPalette);
 ```

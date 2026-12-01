@@ -1,5 +1,7 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 
@@ -80,7 +82,7 @@ class BoringAvatarMarbleData extends BoringAvatarData {
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarMarbleData) {
@@ -102,19 +104,19 @@ class BoringAvatarMarbleData extends BoringAvatarData {
 
   @override
   int get hashCode => Object.hashAll([
-        bgColor,
-        element1Color,
-        element1TranslateX,
-        element1TranslateY,
-        element1Scale,
-        element1Rotate,
-        element2Color,
-        element2TranslateX,
-        element2TranslateY,
-        element2Scale,
-        element2Rotate,
-        shape
-      ]);
+    bgColor,
+    element1Color,
+    element1TranslateX,
+    element1TranslateY,
+    element1Scale,
+    element1Rotate,
+    element2Color,
+    element2TranslateX,
+    element2TranslateY,
+    element2Scale,
+    element2Rotate,
+    shape,
+  ]);
 
   @override
   BoringAvatarData lerp(BoringAvatarData end, double t) {
@@ -124,17 +126,29 @@ class BoringAvatarMarbleData extends BoringAvatarData {
     return BoringAvatarMarbleData(
       bgColor: Color.lerp(a.bgColor, b.bgColor, t)!,
       element1Color: Color.lerp(a.element1Color, b.element1Color, t)!,
-      element1TranslateX:
-          lerpDouble(a.element1TranslateX, b.element1TranslateX, t),
-      element1TranslateY:
-          lerpDouble(a.element1TranslateY, b.element1TranslateY, t),
+      element1TranslateX: lerpDouble(
+        a.element1TranslateX,
+        b.element1TranslateX,
+        t,
+      ),
+      element1TranslateY: lerpDouble(
+        a.element1TranslateY,
+        b.element1TranslateY,
+        t,
+      ),
       element1Scale: lerpDouble(a.element1Scale, b.element1Scale, t),
       element1Rotate: lerpRotate(a.element1Rotate, b.element1Rotate, t),
       element2Color: Color.lerp(a.element2Color, b.element2Color, t)!,
-      element2TranslateX:
-          lerpDouble(a.element2TranslateX, b.element2TranslateX, t),
-      element2TranslateY:
-          lerpDouble(a.element2TranslateY, b.element2TranslateY, t),
+      element2TranslateX: lerpDouble(
+        a.element2TranslateX,
+        b.element2TranslateX,
+        t,
+      ),
+      element2TranslateY: lerpDouble(
+        a.element2TranslateY,
+        b.element2TranslateY,
+        t,
+      ),
       element2Scale: lerpDouble(a.element2Scale, b.element2Scale, t),
       element2Rotate: lerpRotate(a.element2Rotate, b.element2Rotate, t),
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
@@ -176,17 +190,14 @@ class AvatarMarblePainter extends BoringAvatarPainter {
   static const int elements = 3;
 
   AvatarMarblePainter(this.properties, Rect rect)
-      : super(boxSize: 80, rect: rect);
+    : super(boxSize: 80, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
     final p = properties;
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
-    final blur = MaskFilter.blur(
-      BlurStyle.normal,
-      cX(7),
-    );
-    Paint paintFill = Paint()
+    final blur = MaskFilter.blur(BlurStyle.normal, cX(7));
+    final paintFill = Paint()
       ..style = PaintingStyle.fill
       ..color = properties.bgColor;
     canvas.drawRect(Rect.fromLTRB(0, 0, size.width, size.height), paintFill);
@@ -201,7 +212,7 @@ class AvatarMarblePainter extends BoringAvatarPainter {
       ..scaleByDouble(p.element1Scale, p.element1Scale, p.element1Scale, 1.0);
 
     final path1 = _marblePath1.transform(path1Transform.storage);
-    Paint paintFill1 = Paint()
+    final paintFill1 = Paint()
       ..style = PaintingStyle.fill
       ..color = p.element1Color
       ..maskFilter = blur;

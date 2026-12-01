@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_boring_avatars/flutter_boring_avatars.dart';
 import 'package:flutter_boring_avatars/src/painter/marble.dart';
@@ -10,7 +11,10 @@ import 'package:flutter_boring_avatars/src/painter/marble.dart';
 // Paths are built inline and transformed twice per path.
 // ---------------------------------------------------------------------------
 void _paintOriginalMarble(
-    BoringAvatarMarbleData data, Canvas canvas, Rect rect) {
+  BoringAvatarMarbleData data,
+  Canvas canvas,
+  Rect rect,
+) {
   const double boxSize = 80;
   final size = rect.size;
   final scaleW = size.width / boxSize;
@@ -25,26 +29,38 @@ void _paintOriginalMarble(
     ..color = data.bgColor;
   canvas.drawRect(Rect.fromLTRB(0, 0, size.width, size.height), paintFill);
 
-  final resizeTransform = Matrix4.identity()..scaleByDouble(scaleW, scaleH, scaleW, 1.0);
+  final resizeTransform = Matrix4.identity()
+    ..scaleByDouble(scaleW, scaleH, scaleW, 1.0);
 
   final path1Transform = Matrix4.identity()
-    ..translateByDouble(data.element1TranslateX, data.element1TranslateY, 0.0, 1.0)
+    ..translateByDouble(
+      data.element1TranslateX,
+      data.element1TranslateY,
+      0.0,
+      1.0,
+    )
     ..translateByDouble(boxSize / 2, boxSize / 2, 0.0, 1.0)
     ..rotateZ(data.element1Rotate * (pi / 180))
     ..translateByDouble(-boxSize / 2, -boxSize / 2, 0.0, 1.0)
-    ..scaleByDouble(data.element1Scale, data.element1Scale, data.element1Scale, 1.0);
+    ..scaleByDouble(
+      data.element1Scale,
+      data.element1Scale,
+      data.element1Scale,
+      1.0,
+    );
 
-  Path path1 = (Path()
-        ..moveTo(32.414, 59.35)
-        ..lineTo(50.376, 70.5)
-        ..lineTo(72.5, 70.5)
-        ..lineTo(72.5, -0.5)
-        ..lineTo(33.728, -0.5)
-        ..lineTo(26.5, 13.381)
-        ..relativeLineTo(19.057, 27.08)
-        ..close())
-      .transform(path1Transform.storage)
-      .transform(resizeTransform.storage);
+  Path path1 =
+      (Path()
+            ..moveTo(32.414, 59.35)
+            ..lineTo(50.376, 70.5)
+            ..lineTo(72.5, 70.5)
+            ..lineTo(72.5, -0.5)
+            ..lineTo(33.728, -0.5)
+            ..lineTo(26.5, 13.381)
+            ..relativeLineTo(19.057, 27.08)
+            ..close())
+          .transform(path1Transform.storage)
+          .transform(resizeTransform.storage);
 
   Paint paintFill1 = Paint()
     ..style = PaintingStyle.fill
@@ -59,24 +75,35 @@ void _paintOriginalMarble(
     ..maskFilter = blur;
 
   final path2Transform = Matrix4.identity()
-    ..translateByDouble(data.element2TranslateX, data.element2TranslateY, 0.0, 1.0)
+    ..translateByDouble(
+      data.element2TranslateX,
+      data.element2TranslateY,
+      0.0,
+      1.0,
+    )
     ..translateByDouble(boxSize / 2, boxSize / 2, 0.0, 1.0)
     ..rotateZ(data.element2Rotate * (pi / 180))
     ..translateByDouble(-boxSize / 2, -boxSize / 2, 0.0, 1.0)
-    ..scaleByDouble(data.element2Scale, data.element2Scale, data.element2Scale, 1.0);
+    ..scaleByDouble(
+      data.element2Scale,
+      data.element2Scale,
+      data.element2Scale,
+      1.0,
+    );
 
-  final path2 = (Path()
-        ..moveTo(22.216, 24)
-        ..lineTo(0, 46.75)
-        ..relativeLineTo(14.108, 38.129)
-        ..lineTo(78, 86)
-        ..relativeLineTo(-3.081, -59.276)
-        ..relativeLineTo(-22.378, 4.005)
-        ..relativeLineTo(12.972, 20.186)
-        ..relativeLineTo(-23.35, 27.395)
-        ..close())
-      .transform(path2Transform.storage)
-      .transform(resizeTransform.storage);
+  final path2 =
+      (Path()
+            ..moveTo(22.216, 24)
+            ..lineTo(0, 46.75)
+            ..relativeLineTo(14.108, 38.129)
+            ..lineTo(78, 86)
+            ..relativeLineTo(-3.081, -59.276)
+            ..relativeLineTo(-22.378, 4.005)
+            ..relativeLineTo(12.972, 20.186)
+            ..relativeLineTo(-23.35, 27.395)
+            ..close())
+          .transform(path2Transform.storage)
+          .transform(resizeTransform.storage);
   canvas.drawPath(path2, paintFill2);
 }
 
@@ -84,14 +111,17 @@ void _paintOriginalMarble(
 // Helpers
 // ---------------------------------------------------------------------------
 Future<ui.Image> _renderToImage(
-    void Function(Canvas, Rect) painter, Size size) {
+  void Function(Canvas, Rect) painter,
+  Size size,
+) {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final rect = Offset.zero & size;
   painter(canvas, rect);
-  return recorder
-      .endRecording()
-      .toImage(size.width.toInt(), size.height.toInt());
+  return recorder.endRecording().toImage(
+    size.width.toInt(),
+    size.height.toInt(),
+  );
 }
 
 BoringAvatarCustomPainter _findPainter(WidgetTester tester) {
@@ -115,8 +145,7 @@ void main() {
 
     for (final name in testNames) {
       test('pixel-identical output for "$name"', () async {
-        final data =
-            BoringAvatarMarbleData.generate(name: name);
+        final data = BoringAvatarMarbleData.generate(name: name);
 
         final originalImage = await _renderToImage(
           (canvas, rect) => _paintOriginalMarble(data, canvas, rect),
@@ -128,12 +157,17 @@ void main() {
         );
 
         final originalBytes = (await originalImage.toByteData(
-            format: ui.ImageByteFormat.rawRgba))!;
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
         final optimizedBytes = (await optimizedImage.toByteData(
-            format: ui.ImageByteFormat.rawRgba))!;
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
 
-        expect(optimizedBytes.lengthInBytes, originalBytes.lengthInBytes,
-            reason: 'image byte length mismatch');
+        expect(
+          optimizedBytes.lengthInBytes,
+          originalBytes.lengthInBytes,
+          reason: 'image byte length mismatch',
+        );
         expect(
           optimizedBytes.buffer.asUint8List(),
           originalBytes.buffer.asUint8List(),
@@ -143,8 +177,7 @@ void main() {
     }
 
     test('pixel-identical at different sizes', () async {
-      final data =
-          BoringAvatarMarbleData.generate(name: 'size test');
+      final data = BoringAvatarMarbleData.generate(name: 'size test');
 
       for (final size in [
         const Size(32, 32),
@@ -162,9 +195,11 @@ void main() {
         );
 
         final originalBytes = (await originalImage.toByteData(
-            format: ui.ImageByteFormat.rawRgba))!;
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
         final optimizedBytes = (await optimizedImage.toByteData(
-            format: ui.ImageByteFormat.rawRgba))!;
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
 
         expect(
           optimizedBytes.buffer.asUint8List(),
@@ -205,8 +240,7 @@ void main() {
     final testData = BoringAvatarMarbleData.generate(name: 'benchmark');
 
     test('marble data generation ($iterations iterations)', () {
-      final names =
-          List.generate(iterations, (i) => 'user_$i');
+      final names = List.generate(iterations, (i) => 'user_$i');
 
       final sw = Stopwatch()..start();
       for (final name in names) {
@@ -215,9 +249,11 @@ void main() {
       sw.stop();
 
       // ignore: avoid_print
-      print('Data generation: ${sw.elapsedMilliseconds} ms '
-          '($iterations iterations, '
-          '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)');
+      print(
+        'Data generation: ${sw.elapsedMilliseconds} ms '
+        '($iterations iterations, '
+        '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)',
+      );
     });
 
     test('original marble paint ($iterations iterations)', () {
@@ -232,9 +268,11 @@ void main() {
       recorder.endRecording();
 
       // ignore: avoid_print
-      print('Original marble paint: ${sw.elapsedMilliseconds} ms '
-          '($iterations iterations, '
-          '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)');
+      print(
+        'Original marble paint: ${sw.elapsedMilliseconds} ms '
+        '($iterations iterations, '
+        '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)',
+      );
     });
 
     test('optimized marble paint ($iterations iterations)', () {
@@ -249,9 +287,11 @@ void main() {
       recorder.endRecording();
 
       // ignore: avoid_print
-      print('Optimized marble paint: ${sw.elapsedMilliseconds} ms '
-          '($iterations iterations, '
-          '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)');
+      print(
+        'Optimized marble paint: ${sw.elapsedMilliseconds} ms '
+        '($iterations iterations, '
+        '${(sw.elapsedMicroseconds / iterations).toStringAsFixed(1)} µs/iter)',
+      );
     });
   });
 
@@ -259,13 +299,15 @@ void main() {
   // 4. Widget caching – BoringAvatar StatefulWidget
   // -------------------------------------------------------
   group('Widget data caching', () {
-    testWidgets('BoringAvatar caches data across rebuilds with same inputs',
-        (tester) async {
+    testWidgets('BoringAvatar caches data across rebuilds with same inputs', (
+      tester,
+    ) async {
       late StateSetter outerSetState;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: StatefulBuilder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: StatefulBuilder(
             builder: (context, setState) {
               outerSetState = setState;
               return const BoringAvatar(name: 'cached');
@@ -282,18 +324,23 @@ void main() {
 
       final data2 = _findPainter(tester).avatarData;
 
-      expect(identical(data1, data2), isTrue,
-          reason: 'data should be the same object when inputs unchanged');
+      expect(
+        identical(data1, data2),
+        isTrue,
+        reason: 'data should be the same object when inputs unchanged',
+      );
     });
 
-    testWidgets('BoringAvatar regenerates data when name changes',
-        (tester) async {
+    testWidgets('BoringAvatar regenerates data when name changes', (
+      tester,
+    ) async {
       var name = 'Alice';
 
       late StateSetter outerSetState;
       await tester.pumpWidget(
-        MaterialApp(
-          home: StatefulBuilder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: StatefulBuilder(
             builder: (context, setState) {
               outerSetState = setState;
               return BoringAvatar(name: name);
@@ -309,19 +356,24 @@ void main() {
 
       final data2 = _findPainter(tester).avatarData;
 
-      expect(identical(data1, data2), isFalse,
-          reason: 'data should be regenerated when name changes');
+      expect(
+        identical(data1, data2),
+        isFalse,
+        reason: 'data should be regenerated when name changes',
+      );
       expect(data1, isNot(equals(data2)));
     });
 
-    testWidgets('BoringAvatar regenerates data when type changes',
-        (tester) async {
-      var type = BoringAvatarType.marble;
+    testWidgets('BoringAvatar regenerates data when type changes', (
+      tester,
+    ) async {
+      BoringAvatarType type = .marble;
 
       late StateSetter outerSetState;
       await tester.pumpWidget(
-        MaterialApp(
-          home: StatefulBuilder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: StatefulBuilder(
             builder: (context, setState) {
               outerSetState = setState;
               return BoringAvatar(name: 'test', type: type);
@@ -332,17 +384,21 @@ void main() {
 
       final data1 = _findPainter(tester).avatarData;
 
-      outerSetState(() => type = BoringAvatarType.beam);
+      outerSetState(() => type = .beam);
       await tester.pump();
 
       final data2 = _findPainter(tester).avatarData;
 
-      expect(identical(data1, data2), isFalse,
-          reason: 'data should be regenerated when type changes');
+      expect(
+        identical(data1, data2),
+        isFalse,
+        reason: 'data should be regenerated when type changes',
+      );
     });
 
-    testWidgets('BoringAvatar regenerates when inherited palette changes',
-        (tester) async {
+    testWidgets('BoringAvatar regenerates when inherited palette changes', (
+      tester,
+    ) async {
       const palette1 = BoringAvatarPalette.defaultPalette;
       const palette2 = BoringAvatarPalette([
         Color(0xffFF0000),
@@ -356,8 +412,9 @@ void main() {
       late StateSetter outerSetState;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: StatefulBuilder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: StatefulBuilder(
             builder: (context, setState) {
               outerSetState = setState;
               return DefaultBoringAvatarPalette(
@@ -376,8 +433,11 @@ void main() {
 
       final data2 = _findPainter(tester).avatarData;
 
-      expect(identical(data1, data2), isFalse,
-          reason: 'data should regenerate when inherited palette changes');
+      expect(
+        identical(data1, data2),
+        isFalse,
+        reason: 'data should regenerate when inherited palette changes',
+      );
     });
   });
 }

@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'dart:ui';
 
 int boringAvatarHashCode(String name) {
   if (name.isEmpty) return 0;
@@ -32,7 +32,7 @@ Color getContrast(Color color) {
   final g = (color.g * 255.0).round().clamp(0, 255);
   final b = (color.b * 255.0).round().clamp(0, 255);
   final yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
-  return yiq >= 128 ? Colors.black : Colors.white;
+  return yiq >= 128 ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
 }
 
 double lerpDouble(double a, double b, double t) {

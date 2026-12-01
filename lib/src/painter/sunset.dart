@@ -1,6 +1,8 @@
 import 'dart:math';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 
@@ -9,10 +11,7 @@ import '../palette.dart';
 class BoringAvatarSunsetData extends BoringAvatarData {
   late List<Color> colorList;
 
-  BoringAvatarSunsetData({
-    required this.colorList,
-    super.shape,
-  });
+  BoringAvatarSunsetData({required this.colorList, super.shape});
 
   BoringAvatarSunsetData.generate({
     required String name,
@@ -24,7 +23,7 @@ class BoringAvatarSunsetData extends BoringAvatarData {
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarSunsetData) {
       return listEquals(colorList, other.colorList) && shape == other.shape;
@@ -40,8 +39,10 @@ class BoringAvatarSunsetData extends BoringAvatarData {
     assert(end is BoringAvatarSunsetData);
     final a = this;
     final b = end as BoringAvatarSunsetData;
-    final newColor = List.generate(max(a.colorList.length, b.colorList.length),
-        (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!);
+    final newColor = List.generate(
+      max(a.colorList.length, b.colorList.length),
+      (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!,
+    );
     return BoringAvatarSunsetData(
       colorList: newColor,
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
@@ -59,11 +60,8 @@ class AvatarSunsetPainter extends BoringAvatarPainter {
   @override
   final BoringAvatarSunsetData properties;
 
-  @override
-  double get boxSize => 80;
-
   AvatarSunsetPainter(this.properties, Rect rect)
-      : super(boxSize: 80, rect: rect);
+    : super(boxSize: 80, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
@@ -75,20 +73,24 @@ class AvatarSunsetPainter extends BoringAvatarPainter {
     final rect1 = Rect.fromLTWH(0, 0, size.width, size.height / 2);
     final paint1 = Paint()
       ..shader = LinearGradient(
-              colors: [p0, p1],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter)
-          .createShader(rect1);
+        colors: [p0, p1],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ).createShader(rect1);
     canvas.drawRect(rect1, paint1);
 
-    final rect2 =
-        Rect.fromLTWH(0, size.height / 2, size.width, size.height / 2);
+    final rect2 = Rect.fromLTWH(
+      0,
+      size.height / 2,
+      size.width,
+      size.height / 2,
+    );
     final paint2 = Paint()
       ..shader = LinearGradient(
-              colors: [p2, p3],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter)
-          .createShader(rect2);
+        colors: [p2, p3],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ).createShader(rect2);
     canvas.drawRect(rect2, paint2);
   }
 }

@@ -1,35 +1,28 @@
 import 'dart:math';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
-import 'painter/cross.dart';
-import 'palette.dart';
+
+import 'package:flutter/widgets.dart';
+
 import 'painter/bauhaus.dart';
 import 'painter/beam.dart';
+import 'painter/cross.dart';
 import 'painter/marble.dart';
 import 'painter/pixel.dart';
 import 'painter/ring.dart';
 import 'painter/sunset.dart';
+import 'palette.dart';
 
-enum BoringAvatarType {
-  marble,
-  beam,
-  pixel,
-  sunset,
-  bauhaus,
-  ring,
-}
+enum BoringAvatarType { marble, beam, pixel, sunset, bauhaus, ring }
 
-abstract class BoringAvatarPainter {
+abstract class BoringAvatarPainter({
+  required final double boxSize,
+  required final Rect rect,
+}) {
   BoringAvatarData get properties;
-
-  final double boxSize;
-  final Rect rect;
 
   Size get size => rect.size;
 
-  late final Size scale = Size(size.width / boxSize, size.height / boxSize);
-
-  BoringAvatarPainter({required this.boxSize, required this.rect});
+  late final Size scale = size / boxSize;
 
   Paint fillPaint(Color color) => Paint()
     ..style = PaintingStyle.fill
@@ -52,11 +45,12 @@ abstract class BoringAvatarPainter {
 
   Offset getOffset(double x, double y) => Offset(cX(x), cY(y));
 
-  Matrix4 getTransform(
-      {double rotate = 0,
-      double scale = 1,
-      double translateX = 0,
-      double translateY = 0}) {
+  Matrix4 getTransform({
+    double rotate = 0,
+    double scale = 1,
+    double translateX = 0,
+    double translateY = 0,
+  }) {
     final transform = Matrix4.identity()
       ..translateByDouble(cX(translateX), cY(translateY), 0.0, 1.0)
       ..translateByDouble(size.width / 2, size.height / 2, 0.0, 1.0)
@@ -72,14 +66,11 @@ abstract class BoringAvatarPainter {
 
   void paint(Canvas canvas) {
     canvas.save();
-    if (properties.shape != null) {
-      final shape = properties.shape!;
+    final shape = properties.shape;
+    if (shape != null) {
       shape.paint(canvas, rect);
       canvas.clipPath(
-        shape.getInnerPath(
-          rect,
-          textDirection: TextDirection.ltr,
-        ),
+        shape.getInnerPath(rect, textDirection: TextDirection.ltr),
       );
     }
     canvas.translate(rect.left, rect.top);
@@ -91,18 +82,10 @@ abstract class BoringAvatarPainter {
   void avatarPaint(Canvas canvas);
 }
 
-abstract class BoringAvatarData {
-  final ShapeBorder? shape;
-
-  BoringAvatarData({this.shape});
-
+abstract class BoringAvatarData({final ShapeBorder? shape}) {
   @override
-  operator ==(Object other) {
-    if (other is BoringAvatarData) {
-      return shape == other.shape;
-    }
-    return false;
-  }
+  bool operator ==(Object other) =>
+      other is BoringAvatarData && shape == other.shape;
 
   @override
   int get hashCode => shape.hashCode;
@@ -112,56 +95,49 @@ abstract class BoringAvatarData {
   factory BoringAvatarData.generate({
     required String name,
     ShapeBorder? shape,
-    BoringAvatarType type = BoringAvatarType.marble,
+    BoringAvatarType type = .marble,
     BoringAvatarPalette palette = BoringAvatarPalette.defaultPalette,
-  }) {
-    switch (type) {
-      case BoringAvatarType.bauhaus:
-        return BoringAvatarBauhausData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-      case BoringAvatarType.marble:
-        return BoringAvatarMarbleData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-      case BoringAvatarType.beam:
-        return BoringAvatarBeamData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-      case BoringAvatarType.pixel:
-        return BoringAvatarPixelData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-      case BoringAvatarType.ring:
-        return BoringAvatarRingData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-      case BoringAvatarType.sunset:
-        return BoringAvatarSunsetData.generate(
-          name: name,
-          palette: palette,
-          shape: shape,
-        );
-    }
-  }
+  }) => switch (type) {
+    .bauhaus => BoringAvatarBauhausData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+    .marble => BoringAvatarMarbleData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+    .beam => BoringAvatarBeamData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+    .pixel => BoringAvatarPixelData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+    .ring => BoringAvatarRingData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+    .sunset => BoringAvatarSunsetData.generate(
+      name: name,
+      palette: palette,
+      shape: shape,
+    ),
+  };
 
   Future<ui.Image> toImage({Size size = const Size.square(128)}) {
-    ui.PictureRecorder recorder = ui.PictureRecorder();
-    Canvas canvas = Canvas(recorder);
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
     paint(canvas, ui.Offset.zero & size);
-    return recorder
-        .endRecording()
-        .toImage(size.width.toInt(), size.height.toInt());
+    return recorder.endRecording().toImage(
+      size.width.toInt(),
+      size.height.toInt(),
+    );
   }
 
   void paint(Canvas canvas, Rect rect);

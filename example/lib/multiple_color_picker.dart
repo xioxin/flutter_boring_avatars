@@ -1,5 +1,5 @@
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 class MultipleColorPicker extends StatefulWidget {
@@ -13,7 +13,7 @@ class MultipleColorPicker extends StatefulWidget {
   });
 
   @override
-  _MultipleColorPickerState createState() => _MultipleColorPickerState();
+  State<MultipleColorPicker> createState() => _MultipleColorPickerState();
 }
 
 class _MultipleColorPickerState extends State<MultipleColorPicker> {
@@ -32,9 +32,7 @@ class _MultipleColorPickerState extends State<MultipleColorPicker> {
     return AlertDialog(
       content: SingleChildScrollView(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: 400,
-          ),
+          constraints: const BoxConstraints(maxWidth: 400),
           child: Column(
             children: [
               Row(
@@ -62,8 +60,10 @@ class _MultipleColorPickerState extends State<MultipleColorPicker> {
                           height: 32,
                           width: 32,
                           child: index == i
-                              ? const Icon(TablerIcons.color_picker,
-                                  color: Colors.white)
+                              ? const Icon(
+                                  TablerIcons.color_picker,
+                                  color: Colors.white,
+                                )
                               : null,
                         ),
                       ),
@@ -90,6 +90,8 @@ class _MultipleColorPickerState extends State<MultipleColorPicker> {
                   ColorPickerType.primary: false,
                   ColorPickerType.accent: false,
                   ColorPickerType.bw: false,
+                  ColorPickerType.custom: false,
+                  ColorPickerType.customSecondary: false,
                 },
                 opacityTrackWidth: 200,
                 opacityTrackHeight: 24,

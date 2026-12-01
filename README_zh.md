@@ -18,11 +18,15 @@ Boring avatars 可以根据用户名和调色板生成独特的头像。
 
 查看 [Web 示例](https://xioxin.github.io/flutter_boring_avatars/) 以体验效果。
 
+本包只依赖 Flutter 的 widgets 与 painting 层，不依赖 Material 或 Cupertino，因此可用于使用 `material_ui`、`cupertino_ui` 或自定义设计系统的应用。主题通过 `DefaultBoringAvatarStyle` 和 `BoringAvatarPalette` 提供。
+
 ## 截图
 
 ![preview1.png](https://raw.githubusercontent.com/xioxin/flutter_boring_avatars/main/screenshots/preview1.png)
 
 ## 安装
+需要 Dart 3.14+ 和 Flutter 3.50+。
+
 在 `pubspec.yaml` 文件中添加依赖：
 
 ```yaml
@@ -48,9 +52,15 @@ AnimatedBoringAvatar(
 
 获取一个带有自定义调色板的头像
 ```Dart
-final colorPaletta = BoringAvatarPalette(Color(0xffA3A948), Color(0xffEDB92E), Color(0xffF85931), Color(0xffCE1836), Color(0xff009989));
+final colorPalette = BoringAvatarPalette([
+  Color(0xffA3A948),
+  Color(0xffEDB92E),
+  Color(0xffF85931),
+  Color(0xffCE1836),
+  Color(0xff009989),
+]);
 
-BoringAvatar(name:"Maria Mitchell", palette: colorPaletta);
+BoringAvatar(name:"Maria Mitchell", palette: colorPalette);
 ```
 
 设置默认类型和调色板，只适用于 BoringAvatar 和 AnimatedBoringAvatar
@@ -58,7 +68,7 @@ BoringAvatar(name:"Maria Mitchell", palette: colorPaletta);
 build(context) {
   return DefaultBoringAvatarStyle(
     type: BoringAvatarType.marble, 
-    paletta: colorPaletta,
+    palette: colorPalette,
     child: Column(
       children: [
         BoringAvatar(name: "Maria Mitchell"),

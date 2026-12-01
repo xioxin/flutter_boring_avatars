@@ -1,5 +1,7 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 import '../palette.dart';
@@ -68,16 +70,13 @@ const List<List<int>> _avatarPixelPos = [
   [7, 4],
   [7, 5],
   [7, 6],
-  [7, 7]
+  [7, 7],
 ];
 
 class BoringAvatarPixelData extends BoringAvatarData {
   late List<Color> colorList;
 
-  BoringAvatarPixelData({
-    required this.colorList,
-    super.shape,
-  });
+  BoringAvatarPixelData({required this.colorList, super.shape});
 
   BoringAvatarPixelData.generate({
     required String name,
@@ -85,12 +84,14 @@ class BoringAvatarPixelData extends BoringAvatarData {
     BoringAvatarPalette palette = BoringAvatarPalette.defaultPalette,
   }) {
     final numFromName = boringAvatarHashCode(name);
-    colorList =
-        List.generate(64, (i) => palette.getColor(numFromName % (i + 1)));
+    colorList = List.generate(
+      64,
+      (i) => palette.getColor(numFromName % (i + 1)),
+    );
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarPixelData) {
@@ -110,8 +111,10 @@ class BoringAvatarPixelData extends BoringAvatarData {
     assert(end is BoringAvatarPixelData);
     final a = this;
     final b = end as BoringAvatarPixelData;
-    final newColor = List.generate(max(a.colorList.length, b.colorList.length),
-        (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!);
+    final newColor = List.generate(
+      max(a.colorList.length, b.colorList.length),
+      (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!,
+    );
     return BoringAvatarPixelData(
       colorList: newColor,
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
@@ -129,11 +132,8 @@ class AvatarPixelPainter extends BoringAvatarPainter {
   @override
   final BoringAvatarPixelData properties;
 
-  @override
-  double get boxSize => 64;
-
   AvatarPixelPainter(this.properties, Rect rect)
-      : super(boxSize: 64, rect: rect);
+    : super(boxSize: 64, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {

@@ -1,8 +1,9 @@
+// dart format off
 import 'dart:ui';
 import 'dart:math' as math;
 
 // https://github.com/Experience-Monks/nice-color-palettes
-const niceColorPalettes = [
+const List<List<Color>> niceColorPalettes = [
   [
     Color(0xFF69d2e7),
     Color(0xFFa7dbd8),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_boring_avatars/flutter_boring_avatars.dart';
 
 class TestPage extends StatefulWidget {
@@ -13,21 +13,16 @@ class _TestPageState extends State<TestPage> {
   bool boringAvatarEnter = false;
   bool boringAvatarDecorationEnter = false;
 
-  tip(String message) {
+  void tip(String message) {
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-      ),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Test Page'),
-      ),
+      appBar: AppBar(title: const Text('Test Page')),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -43,18 +38,25 @@ class _TestPageState extends State<TestPage> {
             const SizedBox(height: 32),
             const Text('DefaultBoringAvatarStyle'),
             const DefaultBoringAvatarStyle(
-                type: BoringAvatarType.beam,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                        width: 32, child: BoringAvatar(name: 'BoringAvatar')),
-                    SizedBox(
-                        width: 64, child: BoringAvatar(name: 'BoringAvatar')),
-                    SizedBox(
-                        width: 128, child: BoringAvatar(name: 'BoringAvatar')),
-                  ],
-                )),
+              type: .beam,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: 32,
+                    child: BoringAvatar(name: 'BoringAvatar'),
+                  ),
+                  SizedBox(
+                    width: 64,
+                    child: BoringAvatar(name: 'BoringAvatar'),
+                  ),
+                  SizedBox(
+                    width: 128,
+                    child: BoringAvatar(name: 'BoringAvatar'),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 32),
             const Text('BoringAvatarDecoration'),
             Container(
@@ -62,7 +64,7 @@ class _TestPageState extends State<TestPage> {
                 avatarData: BoringAvatarData.generate(
                   name: 'BoringAvatar',
                   palette: BoringAvatarPalette.defaultPalette,
-                  type: BoringAvatarType.bauhaus,
+                  type: .bauhaus,
                 ),
               ),
               child: const SizedBox(height: 128, width: 128),
@@ -74,7 +76,7 @@ class _TestPageState extends State<TestPage> {
                 avatarData: BoringAvatarData.generate(
                   name: 'BoringAvatar',
                   palette: BoringAvatarPalette.defaultPalette,
-                  type: BoringAvatarType.bauhaus,
+                  type: .bauhaus,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                     side: const BorderSide(color: Colors.black, width: 2),
@@ -86,9 +88,7 @@ class _TestPageState extends State<TestPage> {
                 height: 128,
                 width: 128,
                 child: Column(
-                  children: [
-                    Container(height: 50, color: Colors.blue),
-                  ],
+                  children: [Container(height: 50, color: Colors.blue)],
                 ),
               ),
             ),
@@ -116,20 +116,18 @@ class _TestPageState extends State<TestPage> {
                     avatarData: BoringAvatarData.generate(
                       name: 'BoringAvatar',
                       palette: BoringAvatarPalette.defaultPalette,
-                      type: BoringAvatarType.bauhaus,
+                      type: .bauhaus,
                       shape: OvalBorder(
                         side: BorderSide(
-                            color: boringAvatarDecorationEnter
-                                ? Colors.deepPurple
-                                : Colors.black,
-                            width: 5),
+                          color: boringAvatarDecorationEnter
+                              ? Colors.deepPurple
+                              : Colors.black,
+                          width: 5,
+                        ),
                       ),
                     ),
                   ),
-                  child: const SizedBox(
-                    height: 128,
-                    width: 128,
-                  ),
+                  child: const SizedBox(height: 128, width: 128),
                 ),
               ),
             ),
@@ -155,15 +153,17 @@ class _TestPageState extends State<TestPage> {
                 child: SizedBox(
                   width: 128,
                   child: BoringAvatar(
-                      name: 'BoringAvatar',
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(40),
-                        side: BorderSide(
-                            color: boringAvatarEnter
-                                ? Colors.deepPurple
-                                : Colors.black,
-                            width: 5),
-                      )),
+                    name: 'BoringAvatar',
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(40),
+                      side: BorderSide(
+                        color: boringAvatarEnter
+                            ? Colors.deepPurple
+                            : Colors.black,
+                        width: 5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -191,26 +191,25 @@ class _TestPageState extends State<TestPage> {
                 child: SizedBox(
                   width: 128,
                   child: AnimatedBoringAvatar(
-                      duration: const Duration(milliseconds: 1000),
-                      curve: Curves.easeInOutCubicEmphasized,
-                      type: BoringAvatarType.beam,
-                      name: animatedBoringAvatarEnter
-                          ? 'Keith Evans'
-                          : 'Donald Lopez',
-                      shape: OvalBorder(
-                        side: BorderSide(
-                            color: animatedBoringAvatarEnter
-                                ? Colors.deepPurple
-                                : Colors.black,
-                            width: 5),
-                      )),
+                    duration: const Duration(milliseconds: 1000),
+                    curve: Curves.easeInOutCubicEmphasized,
+                    type: .beam,
+                    name: animatedBoringAvatarEnter
+                        ? 'Keith Evans'
+                        : 'Donald Lopez',
+                    shape: OvalBorder(
+                      side: BorderSide(
+                        color: animatedBoringAvatarEnter
+                            ? Colors.deepPurple
+                            : Colors.black,
+                        width: 5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(
-              height: 200,
-              width: double.infinity,
-            ),
+            const SizedBox(height: 200, width: double.infinity),
           ],
         ),
       ),

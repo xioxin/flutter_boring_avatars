@@ -1,34 +1,26 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
-class BoringAvatarPalette {
-  final List<Color> colors;
-
-  const BoringAvatarPalette(this.colors);
-
-  Color getColor<T>(int number) {
+class const BoringAvatarPalette(final List<Color> colors) {
+  Color getColor(int number) {
     assert(colors.isNotEmpty);
-    return colors[(number) % colors.length];
+    return colors[number % colors.length];
   }
 
   @override
   int get hashCode => Object.hashAll(colors);
 
   @override
-  bool operator ==(Object other) {
-    if (other is! BoringAvatarPalette) return false;
-    if (listEquals(colors, other.colors)) return true;
-    return false;
-  }
+  bool operator ==(Object other) =>
+      other is BoringAvatarPalette && listEquals(colors, other.colors);
 
   static const BoringAvatarPalette defaultPalette = BoringAvatarPalette([
     Color(0xffA3A948),
     Color(0xffEDB92E),
     Color(0xffF85931),
     Color(0xffCE1836),
-    Color(0xff009989)
+    Color(0xff009989),
   ]);
 
   BoringAvatarPalette copyWith({
@@ -58,5 +50,5 @@ class BoringAvatarPalette {
   }
 
   @override
-  toString() => 'BoringAvatarPalette($colors)';
+  String toString() => 'BoringAvatarPalette($colors)';
 }

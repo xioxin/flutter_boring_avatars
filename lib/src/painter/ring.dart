@@ -1,6 +1,8 @@
 import 'dart:math';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 import '../palette.dart';
@@ -20,43 +22,64 @@ final List<Path> _avatarRingPathList = [
     ..close(), // z
   Path()
     ..moveTo(83, 45) // M83 45
-    ..arcTo(Rect.fromCircle(center: const Offset(45, 45), radius: 38), 0, -pi,
-        false)
+    ..arcTo(
+      Rect.fromCircle(center: const Offset(45, 45), radius: 38),
+      0,
+      -pi,
+      false,
+    )
     ..close(), // z
   Path()
     ..moveTo(83, 45) // M83 45
     ..arcTo(
-        Rect.fromCircle(center: const Offset(45, 45), radius: 38), 0, pi, false)
-    ..close(), // z
-  Path()
-    ..moveTo(77, 45) // M77 45
-    ..arcTo(Rect.fromCircle(center: const Offset(45, 45), radius: 32), 0, -pi,
-        false)
+      Rect.fromCircle(center: const Offset(45, 45), radius: 38),
+      0,
+      pi,
+      false,
+    )
     ..close(), // z
   Path()
     ..moveTo(77, 45) // M77 45
     ..arcTo(
-        Rect.fromCircle(center: const Offset(45, 45), radius: 32), 0, pi, false)
+      Rect.fromCircle(center: const Offset(45, 45), radius: 32),
+      0,
+      -pi,
+      false,
+    )
     ..close(), // z
   Path()
-    ..moveTo(71, 45) // M71 45
-    ..arcTo(Rect.fromCircle(center: const Offset(45, 45), radius: 26), 0, -pi,
-        false)
+    ..moveTo(77, 45) // M77 45
+    ..arcTo(
+      Rect.fromCircle(center: const Offset(45, 45), radius: 32),
+      0,
+      pi,
+      false,
+    )
     ..close(), // z
   Path()
     ..moveTo(71, 45) // M71 45
     ..arcTo(
-        Rect.fromCircle(center: const Offset(45, 45), radius: 26), 0, pi, false)
+      Rect.fromCircle(center: const Offset(45, 45), radius: 26),
+      0,
+      -pi,
+      false,
+    )
+    ..close(), // z
+  Path()
+    ..moveTo(71, 45) // M71 45
+    ..arcTo(
+      Rect.fromCircle(center: const Offset(45, 45), radius: 26),
+      0,
+      pi,
+      false,
+    )
     ..close(), // z
 ];
 
 class BoringAvatarRingData extends BoringAvatarData {
   late List<Color> colorList;
 
-  BoringAvatarRingData({
-    required this.colorList,
-    super.shape,
-  });
+  BoringAvatarRingData({required this.colorList, super.shape});
 
   BoringAvatarRingData.generate({
     required String name,
@@ -64,8 +87,10 @@ class BoringAvatarRingData extends BoringAvatarData {
     BoringAvatarPalette palette = BoringAvatarPalette.defaultPalette,
   }) {
     final numFromName = boringAvatarHashCode(name);
-    final colorsShuffle =
-        List.generate(5, (i) => palette.getColor(numFromName + i));
+    final colorsShuffle = List.generate(
+      5,
+      (i) => palette.getColor(numFromName + i),
+    );
     colorList = [
       colorsShuffle[0],
       colorsShuffle[1],
@@ -80,7 +105,7 @@ class BoringAvatarRingData extends BoringAvatarData {
   }
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarRingData) {
       return listEquals(colorList, other.colorList) && shape == other.shape;
@@ -96,8 +121,10 @@ class BoringAvatarRingData extends BoringAvatarData {
     assert(end is BoringAvatarRingData);
     final a = this;
     final b = end as BoringAvatarRingData;
-    final newColor = List.generate(max(a.colorList.length, b.colorList.length),
-        (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!);
+    final newColor = List.generate(
+      max(a.colorList.length, b.colorList.length),
+      (index) => Color.lerp(a.colorList[index], b.colorList[index], t)!,
+    );
     return BoringAvatarRingData(
       colorList: newColor,
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
@@ -115,11 +142,8 @@ class AvatarRingPainter extends BoringAvatarPainter {
   @override
   final BoringAvatarRingData properties;
 
-  @override
-  double get boxSize => 90;
-
   AvatarRingPainter(this.properties, Rect rect)
-      : super(boxSize: 90, rect: rect);
+    : super(boxSize: 90, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
@@ -127,7 +151,8 @@ class AvatarRingPainter extends BoringAvatarPainter {
     int i = 0;
     final scaleX = size.width / boxSize;
     final scaleY = size.height / boxSize;
-    final resizeTransform = Matrix4.identity()..scaleByDouble(scaleX, scaleY, scaleX, 1.0);
+    final resizeTransform = Matrix4.identity()
+      ..scaleByDouble(scaleX, scaleY, scaleX, 1.0);
 
     for (var path in _avatarRingPathList) {
       final color = properties.colorList[i++];
@@ -137,7 +162,10 @@ class AvatarRingPainter extends BoringAvatarPainter {
       );
     }
 
-    canvas.drawCircle(Offset(size.width / 2, size.height / 2), cX(23),
-        fillPaint(properties.colorList.last));
+    canvas.drawCircle(
+      Offset(size.width / 2, size.height / 2),
+      cX(23),
+      fillPaint(properties.colorList.last),
+    );
   }
 }

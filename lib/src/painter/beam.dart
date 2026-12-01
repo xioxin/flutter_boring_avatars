@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
 import '../utilities.dart';
 import '../painter.dart';
 import '../palette.dart';
@@ -40,7 +41,7 @@ class BoringAvatarBeamData extends BoringAvatarData {
   });
 
   @override
-  operator ==(Object other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarBeamData) {
@@ -66,23 +67,23 @@ class BoringAvatarBeamData extends BoringAvatarData {
 
   @override
   int get hashCode => Object.hashAll([
-        wrapperColor,
-        faceColor,
-        backgroundColor,
-        wrapperTranslateX,
-        wrapperTranslateY,
-        wrapperRotate,
-        wrapperRadius,
-        wrapperScale,
-        isMouthOpen,
-        isCircle,
-        eyeSpread,
-        mouthSpread,
-        faceRotate,
-        faceTranslateX,
-        faceTranslateY,
-        shape,
-      ]);
+    wrapperColor,
+    faceColor,
+    backgroundColor,
+    wrapperTranslateX,
+    wrapperTranslateY,
+    wrapperRotate,
+    wrapperRadius,
+    wrapperScale,
+    isMouthOpen,
+    isCircle,
+    eyeSpread,
+    mouthSpread,
+    faceRotate,
+    faceTranslateX,
+    faceTranslateY,
+    shape,
+  ]);
 
   @override
   BoringAvatarData lerp(BoringAvatarData end, double t) {
@@ -93,10 +94,16 @@ class BoringAvatarBeamData extends BoringAvatarData {
       wrapperColor: Color.lerp(a.wrapperColor, b.wrapperColor, t)!,
       faceColor: Color.lerp(a.faceColor, b.faceColor, t)!,
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t)!,
-      wrapperTranslateX:
-          lerpDouble(a.wrapperTranslateX, b.wrapperTranslateX, t),
-      wrapperTranslateY:
-          lerpDouble(a.wrapperTranslateY, b.wrapperTranslateY, t),
+      wrapperTranslateX: lerpDouble(
+        a.wrapperTranslateX,
+        b.wrapperTranslateX,
+        t,
+      ),
+      wrapperTranslateY: lerpDouble(
+        a.wrapperTranslateY,
+        b.wrapperTranslateY,
+        t,
+      ),
       wrapperRotate: lerpRotate(a.wrapperRotate, b.wrapperRotate, t),
       wrapperRadius: lerpDouble(a.wrapperRadius, b.wrapperRadius, t),
       wrapperScale: lerpDouble(a.wrapperScale, b.wrapperScale, t),
@@ -138,11 +145,13 @@ class BoringAvatarBeamData extends BoringAvatarData {
     final numFromName = boringAvatarHashCode(name);
     wrapperColor = palette.getColor(numFromName);
     final preTranslateX = getUnit(numFromName, 10, 1).toDouble();
-    wrapperTranslateX =
-        preTranslateX < 5 ? preTranslateX + boxSize / 9 : preTranslateX;
+    wrapperTranslateX = preTranslateX < 5
+        ? preTranslateX + boxSize / 9
+        : preTranslateX;
     final preTranslateY = getUnit(numFromName, 10, 2).toDouble();
-    wrapperTranslateY =
-        preTranslateY < 5 ? preTranslateY + boxSize / 9 : preTranslateY;
+    wrapperTranslateY = preTranslateY < 5
+        ? preTranslateY + boxSize / 9
+        : preTranslateY;
     isCircle = getBoolean(numFromName, 1);
     faceColor = getContrast(wrapperColor);
     backgroundColor = palette.getColor(numFromName + 13);
@@ -173,7 +182,7 @@ class AvatarBeamPainter extends BoringAvatarPainter {
   final BoringAvatarBeamData properties;
 
   AvatarBeamPainter(this.properties, Rect rect)
-      : super(boxSize: 36, rect: rect);
+    : super(boxSize: 36, rect: rect);
 
   @override
   void avatarPaint(Canvas canvas) {
@@ -181,52 +190,70 @@ class AvatarBeamPainter extends BoringAvatarPainter {
     final p = properties;
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
 
-    Paint paintFill = Paint()
+    final paintFill = Paint()
       ..style = PaintingStyle.fill
       ..color = p.backgroundColor;
     canvas.drawRect(Rect.fromLTRB(0, 0, size.width, size.height), paintFill);
 
     final wrapperTransform = getTransform(
-        translateX: p.wrapperTranslateX,
-        translateY: p.wrapperTranslateY,
-        rotate: p.wrapperRotate,
-        scale: p.wrapperScale);
+      translateX: p.wrapperTranslateX,
+      translateY: p.wrapperTranslateY,
+      rotate: p.wrapperRotate,
+      scale: p.wrapperScale,
+    );
     canvas.transform(wrapperTransform.storage);
     final wrapperRect = getRectFromLTWH(0, 0, 36, 36);
     canvas.drawRRect(
-        RRect.fromRectXY(wrapperRect, cX(p.wrapperRadius), cY(p.wrapperRadius)),
-        fillPaint(p.wrapperColor));
+      RRect.fromRectXY(wrapperRect, cX(p.wrapperRadius), cY(p.wrapperRadius)),
+      fillPaint(p.wrapperColor),
+    );
     wrapperTransform.invert();
     canvas.transform(wrapperTransform.storage);
-    canvas.transform(getTransform(
-            translateX: p.faceTranslateX,
-            translateY: p.faceTranslateY,
-            rotate: p.faceRotate)
-        .storage);
+    canvas.transform(
+      getTransform(
+        translateX: p.faceTranslateX,
+        translateY: p.faceTranslateY,
+        rotate: p.faceRotate,
+      ).storage,
+    );
     final mouthSpread = 19 + p.mouthSpread;
     if (p.isMouthOpen) {
       final mouthPath1 = Path()
         ..moveTo(cX(15), cY(mouthSpread))
-        ..cubicTo(cX(17), cY(mouthSpread + 1), cX(19), cY(mouthSpread + 1),
-            cX(21), cY(mouthSpread));
+        ..cubicTo(
+          cX(17),
+          cY(mouthSpread + 1),
+          cX(19),
+          cY(mouthSpread + 1),
+          cX(21),
+          cY(mouthSpread),
+        );
       canvas.drawPath(mouthPath1, roundStrokePaint(p.faceColor, 1.0));
     } else {
       final mouthPath2 = Path()
         ..moveTo(cX(13), cY(mouthSpread))
-        ..arcToPoint(Offset(cX(23), cY(mouthSpread)),
-            radius: Radius.elliptical(cX(1), cY(0.75)),
-            rotation: 0,
-            largeArc: false,
-            clockwise: false);
+        ..arcToPoint(
+          Offset(cX(23), cY(mouthSpread)),
+          radius: Radius.elliptical(cX(1), cY(0.75)),
+          rotation: 0,
+          largeArc: false,
+          clockwise: false,
+        );
       canvas.drawPath(
-          mouthPath2, fillPaint(p.isMouthOpen ? p.wrapperColor : p.faceColor));
+        mouthPath2,
+        fillPaint(p.isMouthOpen ? p.wrapperColor : p.faceColor),
+      );
     }
     final lEyeRect = getRectFromLTWH(14 - p.eyeSpread, 14, 1.5, 2);
     canvas.drawRRect(
-        RRect.fromRectXY(lEyeRect, cX(1), cX(1)), fillPaint(p.faceColor));
+      RRect.fromRectXY(lEyeRect, cX(1), cX(1)),
+      fillPaint(p.faceColor),
+    );
     final rEyeRect = getRectFromLTWH(20 + p.eyeSpread, 14, 1.5, 2);
     canvas.drawRRect(
-        RRect.fromRectXY(rEyeRect, cX(1), cX(1)), fillPaint(p.faceColor));
+      RRect.fromRectXY(rEyeRect, cX(1), cX(1)),
+      fillPaint(p.faceColor),
+    );
     canvas.transform(Matrix4.identity().storage);
     canvas.restore();
   }

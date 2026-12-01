@@ -96,9 +96,10 @@ class BoringAvatarPixelData extends BoringAvatarData {
     if (other.runtimeType != runtimeType) return false;
     if (other is BoringAvatarPixelData) {
       if (colorList.length != other.colorList.length) return false;
-      int i = 0;
-      return colorList.every((c) => c == other.colorList[i++]) &&
-          shape == other.shape;
+      for (var i = 0; i < colorList.length; i++) {
+        if (colorList[i] != other.colorList[i]) return false;
+      }
+      return shape == other.shape;
     }
     return false;
   }
@@ -137,20 +138,24 @@ class AvatarPixelPainter extends BoringAvatarPainter {
 
   @override
   void avatarPaint(Canvas canvas) {
-    canvas.save();
-    int i = 0;
+    var i = 0;
     final itemWidth = size.width / 8;
     final itemHeight = size.height / 8;
-    for (var color in properties.colorList) {
+    final paint = Paint()
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = false; // prevent gaps between rectangles
+    for (final color in properties.colorList) {
       final pos = _avatarPixelPos[i++];
-      final x = pos[0];
-      final y = pos[1];
+      paint.color = color;
       canvas.drawRect(
-        Rect.fromLTWH(itemWidth * x, itemHeight * y, itemWidth, itemHeight),
-        fillPaint(color)
-          ..isAntiAlias = false, // prevent gaps between rectangles
+        Rect.fromLTWH(
+          itemWidth * pos[0],
+          itemHeight * pos[1],
+          itemWidth,
+          itemHeight,
+        ),
+        paint,
       );
     }
-    canvas.restore();
   }
 }

@@ -61,6 +61,23 @@ void main() {
     });
   }
 
+  test('BoringAvatarDecoration equality & hashCode', () {
+    final data = BoringAvatarData.generate(name: 'Maya Angelou');
+    final decoration1 = BoringAvatarDecoration(avatarData: data);
+    final decoration2 = BoringAvatarDecoration(avatarData: data);
+
+    expect(decoration1, decoration2);
+    expect(decoration1.hashCode, decoration2.hashCode);
+    expect(
+      decoration1,
+      isNot(
+        BoringAvatarDecoration(
+          avatarData: BoringAvatarData.generate(name: 'Margaret Bourke'),
+        ),
+      ),
+    );
+  });
+
   for (final type in BoringAvatarType.values) {
     test('BoringAvatarData $type renders to an image', () async {
       final data = BoringAvatarData.generate(name: 'Maya Angelou', type: type);

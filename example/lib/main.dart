@@ -55,6 +55,7 @@ class _AvatarInputWidgetState extends State<AvatarInputWidget> {
     ).toImage(size: const Size.square(512));
 
     final pngData = await image.toByteData(format: ImageByteFormat.png);
+    image.dispose();
 
     final clipboard = SystemClipboard.instance;
     if (clipboard == null) {
@@ -73,6 +74,7 @@ class _AvatarInputWidgetState extends State<AvatarInputWidget> {
   @override
   Widget build(BuildContext context) {
     if (widget.resetInput != inputKey) {
+      textController.dispose();
       textController = TextEditingController(text: widget.name);
       inputKey = widget.resetInput;
     }
@@ -115,6 +117,12 @@ class _AvatarInputWidgetState extends State<AvatarInputWidget> {
       ],
     );
   }
+
+  @override
+  void dispose() {
+    textController.dispose();
+    super.dispose();
+  }
 }
 
 class MyApp extends StatefulWidget {
@@ -133,6 +141,9 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
   late List<String> names;
 
   ShapeBorder shape = const OvalBorder();
+
+  Color? _themeSeedColor;
+  ThemeData? _theme;
 
   @override
   void initState() {
@@ -164,11 +175,15 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: colorPalette.getColor(2),
-    );
+    final seedColor = colorPalette.getColor(2);
+    if (_theme == null || _themeSeedColor != seedColor) {
+      _themeSeedColor = seedColor;
+      _theme = ThemeData.from(
+        colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
+      );
+    }
     return MaterialApp(
-      theme: ThemeData.from(colorScheme: colorScheme),
+      theme: _theme,
       home: Scaffold(
         appBar: AppBar(
           centerTitle: true,

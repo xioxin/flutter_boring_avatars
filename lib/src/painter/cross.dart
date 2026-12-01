@@ -79,9 +79,7 @@ class BoringAvatarCrossPainter extends BoringAvatarPainter {
   @override
   void avatarPaint(Canvas canvas) {
     final p = properties;
-    canvas.save();
     p.begin.paint(canvas, Offset.zero & rect.size);
-    canvas.restore();
     canvas.saveLayer(
       Offset.zero & rect.size,
       Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: p.t),

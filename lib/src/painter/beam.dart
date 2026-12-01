@@ -144,30 +144,30 @@ class BoringAvatarBeamData extends BoringAvatarData {
     const double boxSize = 36;
     final numFromName = boringAvatarHashCode(name);
     wrapperColor = palette.getColor(numFromName);
-    final preTranslateX = getUnit(numFromName, 10, 1).toDouble();
+    final preTranslateX = getUnit(numFromName, 10, 1);
     wrapperTranslateX = preTranslateX < 5
         ? preTranslateX + boxSize / 9
         : preTranslateX;
-    final preTranslateY = getUnit(numFromName, 10, 2).toDouble();
+    final preTranslateY = getUnit(numFromName, 10, 2);
     wrapperTranslateY = preTranslateY < 5
         ? preTranslateY + boxSize / 9
         : preTranslateY;
     isCircle = getBoolean(numFromName, 1);
     faceColor = getContrast(wrapperColor);
     backgroundColor = palette.getColor(numFromName + 13);
-    wrapperRotate = getUnit(numFromName, 360).toDouble();
+    wrapperRotate = getUnit(numFromName, 360);
     wrapperScale = 1 + getUnit(numFromName, boxSize ~/ 12) / 10;
     isMouthOpen = getBoolean(numFromName, 2);
     wrapperRadius = isCircle ? boxSize : boxSize / 6;
-    eyeSpread = getUnit(numFromName, 5).toDouble();
-    mouthSpread = getUnit(numFromName, 3).toDouble();
-    faceRotate = getUnit(numFromName, 10, 3).toDouble();
+    eyeSpread = getUnit(numFromName, 5);
+    mouthSpread = getUnit(numFromName, 3);
+    faceRotate = getUnit(numFromName, 10, 3);
     faceTranslateX = wrapperTranslateX > boxSize / 6
         ? wrapperTranslateX / 2
-        : getUnit(numFromName, 8, 1).toDouble();
+        : getUnit(numFromName, 8, 1);
     faceTranslateY = wrapperTranslateY > boxSize / 6
         ? wrapperTranslateY / 2
-        : getUnit(numFromName, 7, 2).toDouble();
+        : getUnit(numFromName, 7, 2);
   }
 
   @override
@@ -186,7 +186,6 @@ class AvatarBeamPainter extends BoringAvatarPainter {
 
   @override
   void avatarPaint(Canvas canvas) {
-    canvas.save();
     final p = properties;
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
 
@@ -201,14 +200,14 @@ class AvatarBeamPainter extends BoringAvatarPainter {
       rotate: p.wrapperRotate,
       scale: p.wrapperScale,
     );
+    canvas.save();
     canvas.transform(wrapperTransform.storage);
     final wrapperRect = getRectFromLTWH(0, 0, 36, 36);
     canvas.drawRRect(
       RRect.fromRectXY(wrapperRect, cX(p.wrapperRadius), cY(p.wrapperRadius)),
       fillPaint(p.wrapperColor),
     );
-    wrapperTransform.invert();
-    canvas.transform(wrapperTransform.storage);
+    canvas.restore();
     canvas.transform(
       getTransform(
         translateX: p.faceTranslateX,
@@ -254,7 +253,5 @@ class AvatarBeamPainter extends BoringAvatarPainter {
       RRect.fromRectXY(rEyeRect, cX(1), cX(1)),
       fillPaint(p.faceColor),
     );
-    canvas.transform(Matrix4.identity().storage);
-    canvas.restore();
   }
 }

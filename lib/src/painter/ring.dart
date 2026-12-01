@@ -148,24 +148,20 @@ class AvatarRingPainter extends BoringAvatarPainter {
   @override
   void avatarPaint(Canvas canvas) {
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
-    int i = 0;
+    var i = 0;
     final scaleX = size.width / boxSize;
     final scaleY = size.height / boxSize;
-    final resizeTransform = Matrix4.identity()
-      ..scaleByDouble(scaleX, scaleY, scaleX, 1.0);
+    final paint = Paint()..style = PaintingStyle.fill;
 
-    for (var path in _avatarRingPathList) {
-      final color = properties.colorList[i++];
-      canvas.drawPath(
-        path.transform(resizeTransform.storage),
-        fillPaint(color),
-      );
+    canvas.save();
+    canvas.scale(scaleX, scaleY);
+    for (final path in _avatarRingPathList) {
+      paint.color = properties.colorList[i++];
+      canvas.drawPath(path, paint);
     }
+    canvas.restore();
 
-    canvas.drawCircle(
-      Offset(size.width / 2, size.height / 2),
-      cX(23),
-      fillPaint(properties.colorList.last),
-    );
+    paint.color = properties.colorList.last;
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), cX(23), paint);
   }
 }

@@ -211,13 +211,12 @@ class AvatarMarblePainter extends BoringAvatarPainter {
       ..translateByDouble(-boxSize / 2, -boxSize / 2, 0.0, 1.0)
       ..scaleByDouble(p.element1Scale, p.element1Scale, p.element1Scale, 1.0);
 
-    final path1 = _marblePath1.transform(path1Transform.storage);
     final paintFill1 = Paint()
       ..style = PaintingStyle.fill
       ..color = p.element1Color
       ..maskFilter = blur;
 
-    canvas.drawPath(path1, paintFill1);
+    canvas.drawPath(_marblePath1.transform(path1Transform.storage), paintFill1);
 
     final paintFill2 = Paint()
       ..style = PaintingStyle.fill
@@ -233,7 +232,6 @@ class AvatarMarblePainter extends BoringAvatarPainter {
       ..translateByDouble(-boxSize / 2, -boxSize / 2, 0.0, 1.0)
       ..scaleByDouble(p.element2Scale, p.element2Scale, p.element2Scale, 1.0);
 
-    final path2 = _marblePath2.transform(path2Transform.storage);
-    canvas.drawPath(path2, paintFill2);
+    canvas.drawPath(_marblePath2.transform(path2Transform.storage), paintFill2);
   }
 }

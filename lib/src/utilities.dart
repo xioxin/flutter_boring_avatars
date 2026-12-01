@@ -3,28 +3,33 @@ import 'dart:ui';
 
 int boringAvatarHashCode(String name) {
   if (name.isEmpty) return 0;
-  int hash = name.codeUnits.reduce((hash, character) {
-    return (((hash << 5) - hash) + character) &
-        0xFFFFFFFF; // Converted to 32bit integer
-  });
+  var hash = 0;
+  for (final character in name.codeUnits) {
+    hash = (((hash << 5) - hash) + character) & 0xFFFFFFFF;
+  }
   return hash.toSigned(32).abs();
 }
 
 int getModulus(int num, int max) => num % max;
 
-int getDigit(int number, int ntn) => (number / pow(10, ntn) % 10).floor();
+int getDigit(int number, int ntn) {
+  var value = number;
+  for (var i = 0; i < ntn; i++) {
+    value ~/= 10;
+  }
+  return value % 10;
+}
 
 bool getBoolean(int number, int ntn) => getDigit(number, ntn) % 2 == 0;
 
 double getAngle(double x, double y) => atan2(y, x) * 180 / pi;
 
 double getUnit(int number, int range, [int index = 0]) {
-  int value = number % range;
+  final value = (number % range).toDouble();
   if (index > 0 && (getDigit(number, index) % 2) == 0) {
-    return (-value).toDouble();
-  } else {
-    return (value).toDouble();
+    return -value;
   }
+  return value;
 }
 
 Color getContrast(Color color) {

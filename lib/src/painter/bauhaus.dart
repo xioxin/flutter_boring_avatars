@@ -195,7 +195,6 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
 
   @override
   void avatarPaint(Canvas canvas) {
-    canvas.save();
     final p = properties;
     canvas.clipRect(Rect.fromLTRB(0, 0, size.width, size.height));
     canvas.drawRect(
@@ -208,6 +207,7 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
       translateY: p.element1TranslateY,
       rotate: p.element1Rotate,
     );
+    canvas.save();
     canvas.transform(t1.storage);
     canvas.drawRect(
       getRectFromLTWH(
@@ -218,27 +218,27 @@ class AvatarBauhausPainter extends BoringAvatarPainter {
       ),
       fillPaint(p.element1Color),
     );
-    t1.invert();
-    canvas.transform(t1.storage);
+    canvas.restore();
 
     final t2 = getTransform(
       translateX: p.element2TranslateX,
       translateY: p.element2TranslateY,
     );
+    canvas.save();
     canvas.transform(t2.storage);
     canvas.drawCircle(
       Offset(size.width / 2, size.height / 2),
       size.width / 5,
       fillPaint(p.element2Color),
     );
-    t2.invert();
-    canvas.transform(t2.storage);
+    canvas.restore();
 
     final t3 = getTransform(
       translateX: p.element3TranslateX,
       translateY: p.element3TranslateY,
       rotate: p.element3Rotate,
     );
+    canvas.save();
     canvas.transform(t3.storage);
     canvas.drawLine(
       Offset(0, size.width / 2),

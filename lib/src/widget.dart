@@ -300,6 +300,13 @@ class BoringAvatarDecoration extends Decoration {
   const BoringAvatarDecoration({required this.avatarData});
 
   @override
+  bool operator ==(Object other) =>
+      other is BoringAvatarDecoration && avatarData == other.avatarData;
+
+  @override
+  int get hashCode => avatarData.hashCode;
+
+  @override
   bool get isComplex => true;
 
   @override

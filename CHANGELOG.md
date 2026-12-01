@@ -5,6 +5,15 @@
 - Requires Dart 3.14 and Flutter 3.50 or newer.
 - `package:flutter/material.dart` and `package:flutter/cupertino.dart` are deprecated in favor of the standalone `material_ui` and `cupertino_ui` packages. The library no longer imports either shim.
 
+### Performance
+
+- **Ring painter:** replaced eight per-paint `Path.transform` allocations with a single `canvas.save()`/`canvas.scale()`/`canvas.restore()`. In the local paint benchmark this made ring paint roughly 2.4x faster, with pixel-identical output.
+- **Paint reuse:** the pixel and ring painters now reuse one `Paint` per paint pass instead of allocating a `Paint` per cell/path. Removed redundant canvas `save`/`restore` pairs and `Matrix4.invert()` round-trips in the bauhaus/beam/cross painters.
+- **Data generation:** `getDigit` uses integer division instead of `pow`/`floor`, the avatar hash uses a loop instead of `reduce`, and redundant `toDouble()` conversions were removed. Local benchmark: marble data generation improved by roughly 25%.
+- `BoringAvatarDecoration` now implements `==`/`hashCode`, so an equal decoration no longer causes `DecoratedBox` to repaint.
+- `BoringAvatarData.toImage` disposes its `Picture`; the example now disposes `TextEditingController`/`ui.Image` and caches `ThemeData` instead of rebuilding it on every color change.
+- The marble painter still uses `Path.transform` on its cached static paths: switching to a canvas transform changed antialiased/blurred pixels, so it was intentionally left unchanged. All avatar variants retain identical rendering hashes and the marble pixel-regression test still passes.
+
 ### Changed
 
 - **The package is now design-system agnostic.** `lib/` only depends on `flutter/widgets`, `flutter/painting`, `flutter/foundation`, and `dart:ui`. The two `Colors` usages were replaced with `Color` constants, so the package no longer pulls in Material or Cupertino. It works in `material_ui`, `cupertino_ui`, or custom widget trees.

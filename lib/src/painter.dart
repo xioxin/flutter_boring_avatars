@@ -130,14 +130,16 @@ abstract class BoringAvatarData({final ShapeBorder? shape}) {
     ),
   };
 
-  Future<ui.Image> toImage({Size size = const Size.square(128)}) {
+  Future<ui.Image> toImage({Size size = const Size.square(128)}) async {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     paint(canvas, ui.Offset.zero & size);
-    return recorder.endRecording().toImage(
-      size.width.toInt(),
-      size.height.toInt(),
-    );
+    final picture = recorder.endRecording();
+    try {
+      return await picture.toImage(size.width.toInt(), size.height.toInt());
+    } finally {
+      picture.dispose();
+    }
   }
 
   void paint(Canvas canvas, Rect rect);
